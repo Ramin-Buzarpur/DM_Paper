@@ -1,0 +1,502 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=red]{hyperref}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{fontspec} 
+\usepackage{polyglossia} 
+\usepackage{caption}
+\usepackage{array} 
+\usepackage{microtype} 
+
+\emergencystretch=3em
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, mindmap, patterns, shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+
+\setmainlanguage{farsi} 
+\setotherlanguages{english} 
+\newfontfamily\englishfont{Liberation Serif} 
+\usepackage{xepersian}
+\settextfont[External, Path=./, Scale=1.1]{XB Niloofar.ttf}
+
+\usepackage{enumitem}
+\setlist{itemsep=3pt, topsep=5pt}
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=blue!10, text width=3cm, drop shadow]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!10, text width=3cm, drop shadow]
+\tikzstyle{decision} = [diamond, aspect=2, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=green!10, text width=2.5cm, drop shadow]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{line} = [thick,-,>=stealth]
+\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=purple!10, text width=3cm, drop shadow]
+
+
+\title{هوش مصنوعی در آستانه تحول: مروری بر پارادایم‌های نوین استدلال، اعتمادپذیری و اکتشافات علمی}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{\stretch{1.0}} 
+    
+    {\huge\bfseries هوش مصنوعی در آستانه تحول: مروری بر پارادایم‌های نوین استدلال، اعتمادپذیری و اکتشافات علمی\par}
+    
+    \vspace{3cm} 
+    
+    {\LARGE استاد: دکتر طاهائی\par}
+    
+    \vspace{1cm} 
+    
+    {\LARGE رامین بوذرپور\par}
+    
+    \vspace*{\stretch{2.0}} 
+\end{titlepage}
+
+\thispagestyle{empty}
+
+\newpage
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+\section{مقدمه - گذار به هوش مصنوعی شناختی و عامل-محور}
+
+\subsection{زمینه و اهمیت}
+حوزه هوش مصنوعی (\textenglish{AI}) در حال تجربه یک دگردیسی بنیادین است. ما در حال گذار از دوران هوش مصنوعی محدود (\textenglish{Narrow AI})، که در آن سیستم‌ها برای انجام وظایف خاص و تعریف‌شده بهینه‌سازی می‌شدند، به سوی عصری جدید هستیم که در آن سیستم‌های هوشمند از قابلیت‌های شناختی و استقلال عمل برخوردار می‌شوند. نیروی محرکه اصلی این تحول، ظهور و بلوغ مدل‌های پایه (\textenglish{Foundation Models})، به ویژه مدل‌های زبان بزرگ (\textenglish{LLMs})، بوده است. این مدل‌ها، با توانایی بی‌سابقه خود در درک، تولید و استنتاج از داده‌های متنی و چندوجهی در مقیاس وسیع، مرزهای آنچه پیش از این ممکن پنداشته می‌شد را جابجا کرده‌اند. این جهش فناورانه، دیگر تنها یک پیشرفت تدریجی نیست، بلکه یک تغییر پارادایم است که نیاز به بازنگری در مفاهیم بنیادی استدلال، اعتماد و کاربرد هوش مصنوعی را ضروری می‌سازد. با افزایش پیچیدگی و استقلال این سیستم‌ها، چالش‌های جدید و حیاتی نیز پدیدار می‌شوند: چگونه می‌توان اطمینان حاصل کرد که استدلال‌های این مدل‌ها صحیح و مبتنی بر واقعیت است؟ چگونه می‌توان به تصمیمات "جعبه سیاه" آن‌ها اعتماد کرد؟ و چگونه می‌توان از این قدرت محاسباتی عظیم برای حل بزرگترین مسائل علمی و اجتماعی بشر بهره برد؟
+
+\subsection{معرفی سه ستون اصلی گزارش}
+این مقاله مروری، با هدف ارائه یک تحلیل جامع و نتیجه-محور از چشم‌انداز کنونی هوش مصنوعی، بر سه حوزه کلیدی و در هم تنیده تمرکز دارد که آینده این رشته را تعریف می‌کنند:
+\begin{itemize}
+    \item \textbf{استدلال پیشرفته (\textenglish{Advanced Reasoning}):} این حوزه به بررسی معماری‌ها و تکنیک‌هایی می‌پردازد که هوش مصنوعی را از یک ابزار تطبیق الگو به یک عامل حل مسئله تبدیل می‌کنند. این بخش، فراتر از تولید پاسخ‌های سطحی، به عمق فرآیندهای شناختی می‌پردازد که به مدل‌ها امکان حل مسائل پیچیده و چندمرحله‌ای را می‌دهند. رویکردهایی مانند زنجیره افکار (\textenglish{Chain of Thought})، درخت افکار (\textenglish{Tree of Thoughts}) و معماری‌های ترکیبی عصب-نمادین (\textenglish{Neuro-Symbolic}) در این دسته قرار می‌گیرند~\cite{wei2022chain, yao2023tree}.
+    \item \textbf{مهندسی اعتماد (\textenglish{Engineering Trust}):} با افزایش نفوذ هوش مصنوعی در جنبه‌های حیاتی زندگی، از تشخیص پزشکی گرفته تا مدیریت مالی، اعتماد به این سیستم‌ها از یک گزینه مطلوب به یک ضرورت مطلق تبدیل شده است. این ستون به بررسی ابعاد مختلف مهندسی اعتماد می‌پردازد: شفافیت و توضیح‌پذیری (\textenglish{XAI})، که به دنبال گشودن جعبه سیاه مدل‌هاست؛ عملیاتی‌سازی (\textenglish{MLOps/LLMOps})، که به استقرار، نظارت و مدیریت چرخه حیات مدل‌ها در مقیاس صنعتی می‌پردازد؛ و استحکام (\textenglish{Robustness})، که پایداری سیستم‌ها در برابر خطاها، نویز و حملات مخرب را تضمین می‌کند.
+    \item \textbf{علم عامل-محور (\textenglish{Agentic Science}):} این پارادایم نوظهور، نمایانگر جاه‌طلبانه‌ترین چشم‌انداز برای کاربرد هوش مصنوعی است: تبدیل \textenglish{AI} از یک ابزار محاسباتی به یک شریک تحقیقاتی مستقل~\cite{msr2024agentic}. در این دیدگاه، عامل‌های هوشمند قادرند به طور مستقل فرضیه تولید کنند، آزمایش طراحی و اجرا نمایند، نتایج را تحلیل کرده و چرخه اکتشافات علمی را با سرعتی بی‌سابقه به پیش برانند~\cite{boiko2023autonomous}. آزمایشگاه‌های خودران (\textenglish{Self-Driving Labs}) و کاربردهای آن در کشف دارو و مواد جدید، نمونه‌های برجسته این روند هستند.
+\end{itemize}
+
+\subsection{ساختار مقاله}
+این گزارش در چهار بخش اصلی سازماندهی شده است. بخش دوم به تشریح معماری‌های نوین استدلال، از تکنیک‌های پیشرفته در \textenglish{LLM}ها تا ادغام آن‌ها با منطق نمادین، می‌پردازد. بخش سوم، چالش‌های عملی و فنی مهندسی اعتماد را از طریق سه لنز \textenglish{XAI}، \textenglish{LLMOps} و شبکه‌های عصبی گراف قابل اعتماد (\textenglish{Trustworthy GNNs}) مورد کاوش قرار می‌دهد. بخش چهارم، پارادایم هیجان‌انگیز علم عامل-محور و پیامدهای تحول‌آفرین آن برای آینده اکتشافات علمی را بررسی می‌کند. در نهایت، بخش پنجم با ارائه یک سنتز نتیجه-محور از یافته‌ها و ترسیم جهت‌گیری‌های آینده، به پایان می‌رسد. نکته کلیدی که در سراسر این گزارش بر آن تأکید خواهد شد، ارتباط تنگاتنگ این سه ستون است. استدلال پیشرفته بدون مهندسی اعتماد، غیرقابل اطمینان و خطرناک است و علم عامل-محور بدون دستیابی به بلوغ در دو حوزه دیگر، یک رویای دست‌نیافتنی باقی خواهد ماند. این هم‌افزایی، نقشه راه توسعه هوش مصنوعی در دهه پیش رو را مشخص می‌کند.
+
+\subsection{اهداف و سوالات تحقیق}
+هدف اصلی این مقاله، ارائه یک نقشه راه مفهومی برای درک تحولات جاری و آینده در هوش مصنوعی است. این گزارش به دنبال پاسخگویی به سوالات کلیدی زیر است:
+\begin{enumerate}
+    \item معماری‌های استدلال چگونه از رویکردهای خطی به ساختارهای پیچیده‌تر و شناختی‌تر تکامل یافته‌اند و نقاط قوت و ضعف هر کدام چیست؟
+    \item ابعاد فنی و عملیاتی مهندسی اعتماد در سیستم‌های هوش مصنوعی مدرن، به ویژه \textenglish{LLM}ها، کدامند و چگونه می‌توان بر چالش‌های موجود غلبه کرد؟
+    \item پارادایم علم عامل-محور چگونه ماهیت اکتشافات علمی را دگرگون می‌کند و چه پیامدهای اخلاقی و حقوقی به همراه دارد؟
+    \item این سه حوزه (استدلال، اعتماد و علم عامل-محور) چگونه بر یکدیگر تأثیر می‌گذارند و هم‌افزایی آن‌ها چه چشم‌اندازی را برای آینده هوش مصنوعی ترسیم می‌کند؟
+\end{enumerate}
+
+
+\section{معماری‌های نوین استدلال: از زنجیره افکار تا هم‌جوشی عصب-نمادین}
+توانایی استدلال، سنگ بنای هوش است. در حالی که مدل‌های زبان بزرگ اولیه در وظایف مبتنی بر بازشناسی الگو و تولید زبان طبیعی به موفقیت‌های چشمگیری دست یافتند، استدلال منطقی و حل مسائل چندمرحله‌ای همچنان یک پاشنه آشیل برای آن‌ها محسوب می‌شد~\cite{wei2022chain}. این بخش به بررسی تکامل معماری‌ها و تکنیک‌هایی می‌پردازد که با هدف عبور از این محدودیت و دستیابی به قابلیت‌های شناختی عمیق‌تر توسعه یافته‌اند. این تکامل، یک گذار از مهندسی صرف مدل به سمت مهندسی فرآیندهای شناختی را نشان می‌دهد، جایی که نحوه "فکر کردن" مدل به اندازه معماری داخلی آن اهمیت می‌یابد.
+
+\subsection{تکامل تکنیک‌های استدلال در مدل‌های زبان بزرگ}
+در تلاش برای بهبود قابلیت‌های استدلالی \textenglish{LLM}ها، جامعه تحقیقاتی از روش‌های ساده دستوردهی (\textenglish{prompting}) فراتر رفته و به سمت تکنیک‌هایی حرکت کرده است که فرآیندهای فکری انسان را شبیه‌سازی می‌کنند.
+
+\subsubsection{زنجیره افکار (\textenglish{Chain of Thought - CoT})}
+روش زنجیره افکار (\textenglish{CoT}) به عنوان یک پیشرفت بنیادین، با الهام از این ایده ساده که "بلند فکر کردن" به حل مسئله کمک می‌کند، معرفی شد. به جای اینکه از مدل خواسته شود مستقیماً به یک سوال پیچیده پاسخ دهد، \textenglish{CoT} مدل را وادار می‌کند تا مراحل میانی استدلال خود را به صورت گام‌به‌گام تولید کند و سپس بر اساس آن مراحل به پاسخ نهایی برسد. این رویکرد، با آشکار ساختن فرآیند استدلال، به طور قابل توجهی عملکرد مدل‌ها را در مسائل حسابی، منطقی و استدلال عقل سلیم بهبود بخشید. با این حال، ماهیت کاملاً خطی \textenglish{CoT} یک محدودیت ذاتی است؛ این روش قادر به کاوش مسیرهای جایگزین یا بازگشت از یک مسیر اشتباه نیست، که در مسائل پیچیده‌تر یک نقطه ضعف محسوب می‌شود.
+
+\subsubsection{درخت افکار (\textenglish{Tree of Thoughts - ToT})}
+برای غلبه بر محدودیت خطی \textenglish{CoT}، روش درخت افکار (\textenglish{ToT}) معرفی شد. اگر \textenglish{CoT} را بتوان به دنبال کردن یک مسیر واحد در یک جنگل تشبیه کرد، \textenglish{ToT} مانند داشتن یک دید کلی از تمام مسیرهای ممکن است~\cite{yao2023tree}. این چارچوب به مدل اجازه می‌دهد تا در هر مرحله از استدلال، چندین "فکر" یا مسیر بالقوه را تولید کند، هر یک از این مسیرها را به طور مستقل ارزیابی نماید و سپس تصمیم بگیرد که کدام مسیرها را برای ادامه کاوش انتخاب کند. این قابلیت جستجوی درختی (\textenglish{tree-search}) به مدل امکان می‌دهد تا مسیرهای مختلف را مقایسه کند، از مسیرهای بی‌نتیجه بازگردد (\textenglish{backtracking}) و یک بهینه‌سازی سراسری (\textenglish{global optimization}) بر روی کل فضای راه‌حل انجام دهد~\cite{long2023large}. \textenglish{ToT} برای مسائل پیچیده‌ای که نیازمند برنامه‌ریزی استراتژیک، حل خلاقانه مسئله و تحلیل سناریوهای مختلف هستند، بسیار کارآمدتر از \textenglish{CoT} عمل می‌کند~\cite{yao2023tree}.
+
+\subsubsection{گراف افکار (\textenglish{Graph of Thoughts - GoT})}
+با الهام از این واقعیت که تفکر انسان اغلب یک شبکه به هم پیوسته از ایده‌هاست تا یک ساختار خطی یا درختی، روش گراف افکار (\textenglish{GoT}) معرفی شد~\cite{besta2024graph}. این چارچوب، فرآیند استدلال را به صورت یک گراف مدل‌سازی می‌کند که در آن "افکار" (واحدهای اطلاعاتی) گره‌ها و وابستگی‌های بین آن‌ها یال‌ها هستند~\cite{besta2024graph}. این ساختار انعطاف‌پذیر مزایای قابل توجهی نسبت به \textenglish{CoT} و \textenglish{ToT} دارد~\cite{besta2024graph}:
+\begin{itemize}
+    \item \textbf{ترکیب افکار (\textenglish{Aggregation}):} \textenglish{GoT} به مدل اجازه می‌دهد تا چندین زنجیره استدلال مستقل را با هم ترکیب کرده و به یک نتیجه واحد و قوی‌تر برسد.
+    \item \textbf{پالایش افکار (\textenglish{Refinement}):} این چارچوب از حلقه‌های بازخورد پشتیبانی می‌کند و به مدل امکان می‌دهد تا به طور مکرر یک فکر را بر اساس اطلاعات جدید پالایش و بهبود بخشد، که این فرآیند شبیه به خود-اصلاحی در تفکر انسان است.
+    \item \textbf{انعطاف‌پذیری:} ساختار گراف، محدودیت‌های ساختاری خطی یا درختی را از بین می‌برد و امکان مدل‌سازی جریان‌های فکری پیچیده‌تر و واقعی‌تر را فراهم می‌کند.
+\end{itemize}
+نتایج تجربی نشان می‌دهند که \textenglish{GoT} می‌تواند کیفیت پاسخ‌ها را در وظایفی مانند مرتب‌سازی تا ۶۲٪ نسبت به \textenglish{ToT} بهبود بخشد و همزمان هزینه‌های محاسباتی را بیش از ۳۱٪ کاهش دهد~\cite{besta2024graph}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{مقایسه بصری ساختارهای استدلال: خطی (CoT)، درختی (ToT) و گرافی (GoT)}
+    \label{fig:reasoning_structures}
+
+    \vspace{0.5cm} 
+
+    \begin{tikzpicture}[scale=0.9, transform shape, node distance=1.8cm,
+        thought/.style={circle, draw=blue!50, fill=blue!10, thick, minimum size=12mm, align=center}]
+        \node[thought] (c1) {فکر ۱};
+        \node[thought] (c2) [right=of c1] {فکر ۲};
+        \node[thought] (c3) [right=of c2] {فکر ۳};
+        \draw[arrow] (c1) -- (c2);
+        \draw[arrow] (c2) -- (c3);
+        \node[below=0.5cm of c2] {\textbf{(الف) زنجیره افکار (CoT)}};
+    \end{tikzpicture}
+    
+    \vspace{2cm} 
+    
+    \begin{tikzpicture}[scale=0.9, transform shape, node distance=1.5cm,
+        thought/.style={circle, draw=blue!50, fill=blue!10, thick, minimum size=12mm, align=center}]
+        \node[thought] (t1) {ریشه};
+        \node[thought] (t2a) [above right=0.75cm and 1cm of t1] {فکر ۲الف};
+        \node[thought] (t2b) [below right=0.75cm and 1cm of t1] {فکر ۲ب};
+        \node[thought] (t3a) [right=of t2a] {فکر ۳الف};
+        \node[thought] (t3b) [right=of t2b] {فکر ۳ب};
+        \draw[arrow] (t1) -- (t2a);
+        \draw[arrow] (t1) -- (t2b);
+        \draw[arrow] (t2a) -- (t3a);
+        \draw[arrow] (t2b) -- (t3b);
+        \node[below=2.5cm of t1, xshift=1.5cm] {\textbf{(ب) درخت افکار (ToT)}};
+    \end{tikzpicture}
+
+    \vspace{2cm} 
+
+    \begin{tikzpicture}[scale=0.9, transform shape, node distance=1.5cm,
+        thought/.style={circle, draw=blue!50, fill=blue!10, thick, minimum size=12mm, align=center}]
+        \node[thought] (g1) {فکر ۱};
+        \node[thought] (g2) [above right=of g1] {فکر ۲};
+        \node[thought] (g3) [below right=of g1] {فکر ۳};
+        \node[thought] (g4) [right=2cm of g2] {فکر ۴};
+        \node[thought] (g5) [right=2cm of g3] {فکر ۵};
+        \draw[arrow] (g1) -- (g2);
+        \draw[arrow] (g1) -- (g3);
+        \draw[arrow] (g2) -- (g4);
+        \draw[arrow] (g3) -- (g5);
+        \draw[arrow, bend left] (g2) to (g5); 
+        \draw[arrow, loop below] (g4) to (g4); 
+        \node[below=1.5cm of g3] {\textbf{(ج) گراف افکار (GoT)}};
+    \end{tikzpicture}
+\end{figure}
+
+
+\subsubsection{چارچوب خود-اکتشافی (\textenglish{Self-Discover})}
+چارچوب \textenglish{Self-Discover} یک گام فراتر رفته و یک رویکرد فرادانشی (\textenglish{meta-cognitive}) را برای استدلال معرفی می‌کند. به جای استفاده از یک ساختار استدلال ثابت (مانند زنجیره خطی در \textenglish{CoT})، این چارچوب به \textenglish{LLM} اجازه می‌دهد تا به طور خودکار ساختار استدلال مناسب برای یک وظیفه خاص را "کشف" کند~\cite{zhou2024selfdiscover}. این فرآیند که از نحوه حل مسئله توسط انسان الهام گرفته شده است، در دو مرحله انجام می‌شود~\cite{zhou2024selfdiscover}:
+\begin{enumerate}
+    \item \textbf{مرحله کشف (\textenglish{Discovery Stage}):} در این مرحله که در سطح وظیفه (\textenglish{task-level}) انجام می‌شود، مدل از میان مجموعه‌ای از ماژول‌های استدلال اتمی (مانند "تفکر انتقادی"، "تقسیم مسئله به زیرمسائل"، "مثال و نقض")، موارد مرتبط با مسئله فعلی را انتخاب (\textenglish{SELECT})، آن‌ها را برای آن مسئله خاص بازنویسی (\textenglish{ADAPT}) و در نهایت آن‌ها را در یک ساختار اجرایی (مانند \textenglish{JSON}) پیاده‌سازی (\textenglish{IMPLEMENT}) می‌کند~\cite{zhou2024selfdiscover}.
+    \item \textbf{مرحله حل (\textenglish{Solving Stage}):} در این مرحله، مدل برای حل هر نمونه از مسئله، به سادگی از ساختار استدلال کشف‌شده در مرحله قبل پیروی می‌کند~\cite{zhou2024selfdiscover}.
+\end{enumerate}
+این رویکرد مزایای قابل توجهی دارد. اولاً، با ترکیب نقاط قوت چندین ماژول استدلال، ساختاری متناسب با ذات مسئله ایجاد می‌کند~\cite{zhou2024selfdiscover}. ثانیاً، از نظر محاسباتی بسیار کارآمد است. نتایج تجربی نشان می‌دهند که \textenglish{Self-Discover} عملکرد مدل‌هایی مانند \textenglish{GPT-4} و \textenglish{PaLM 2} را در بنچمارک‌های دشوار تا ۳۲٪ نسبت به \textenglish{CoT} بهبود می‌بخشد، در حالی که به ۱۰ تا ۴۰ برابر محاسبات استنتاجی کمتری نسبت به روش‌های سنگین مانند \textenglish{CoT-Self-Consistency} نیاز دارد~\cite{zhou2024selfdiscover}. ساختارهای استدلال کشف‌شده همچنین قابلیت انتقال بین خانواده‌های مختلف مدل‌ها را دارند (مثلاً از \textenglish{GPT-4} به \textenglish{Llama2})~\cite{zhou2024selfdiscover}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            title={بهبود عملکرد Self-Discover نسبت به CoT در بنچمارک‌های دشوار},
+            ybar,
+            bar width=20pt,
+            enlarge x limits=0.3,
+            legend style={at={(0.5,-0.2)}, anchor=north, legend columns=-1},
+            ylabel={بهبود عملکرد (\%)},
+            symbolic x coords={Big-Bench Hard, Math, Reasoning},
+            xtick=data,
+            nodes near coords,
+            nodes near coords align={vertical},
+            ymin=0, ymax=40,
+            ]
+            \addplot coordinates {(Big-Bench Hard,30) (Math,21) (Reasoning,32)};
+            \legend{Self-Discover}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{نمودار بهبود عملکرد چارچوب \textenglish{Self-Discover} در مقایسه با \textenglish{CoT} در سه بنچمارک استدلال. داده‌ها بر اساس نتایج گزارش شده در مرجع~\cite{zhou2024selfdiscover} هستند.}
+    \label{fig:self_discover_perf}
+\end{figure}
+
+
+\subsubsection{یادگیری استدلال (\textenglish{Learning-to-Reason})}
+روند نوظهور "یادگیری استدلال" به دنبال آن است که فرآیندهای شناختی را مستقیماً از طریق یادگیری به مدل‌ها آموزش دهد. این رویکرد از تکنیک‌های یادگیری تقویتی (\textenglish{RL}) برای بهینه‌سازی مستقیم مسیرهای استدلال استفاده می‌کند~\cite{ouyang2022training}. به جای تکیه بر دستوردهی‌های از پیش طراحی‌شده، مدل از طریق آزمون و خطا و با دریافت سیگنال‌های پاداش، یاد می‌گیرد که چگونه مسیرهای استدلال با کیفیت بالا تولید کند. یکی از ارکان اصلی این رویکرد، ساخت خودکار مجموعه داده‌های آموزشی در مقیاس بزرگ است. به جای حاشیه‌نویسی پرهزینه توسط انسان، از خود \textenglish{LLM}ها برای تولید و ارزیابی مسیرهای استدلال استفاده می‌شود~\cite{gulcehre2023reinforced}. این فرآیند، که گاهی با جستجوی درخت مونت کارلو (\textenglish{MCTS}) ترکیب می‌شود، به مدل امکان می‌دهد تا به طور مداوم خود را بهبود بخشد~\cite{ouyang2022training}. این هم‌افزایی میان جستجو، یادگیری و مقیاس‌پذیری داده‌ها، مسیر را به سوی "مدل‌های استدلال بزرگ" (\textenglish{Large Reasoning Models}) هموار می‌کند، که نمونه برجسته آن سری \textenglish{o1} از \textenglish{OpenAI} است.
+
+\subsubsection{محدودیت‌های استدلال مبتنی بر دستوردهی: هزینه، وفاداری و پدیده "بیش-فکری"}
+با وجود موفقیت‌ها، روش‌های استدلال مبتنی بر دستوردهی، به ویژه \textenglish{CoT}، با چالش‌های جدی روبرو هستند. یکی از بزرگترین مشکلات، "پدیده بیش-فکری" (\textenglish{overthinking phenomenon}) است که در آن مدل‌ها خروجی‌های بسیار طولانی و پر از اطلاعات تکراری تولید می‌کنند~\cite{chen2024ra}. این امر نه تنها منجر به افزایش قابل توجه هزینه‌های محاسباتی و تاخیر (\textenglish{latency}) می‌شود، بلکه می‌تواند دقت را نیز کاهش دهد، زیرا مدل ممکن است در جزئیات غیرضروری گم شود~\cite{chen2024ra}. مطالعات نشان داده‌اند که \textenglish{CoT} می‌تواند مصرف توکن را تا یک مرتبه بزرگی افزایش دهد و زمان پاسخ را به طور قابل توجهی بالا ببرد، که این امر استفاده از آن را در کاربردهای بلادرنگ و مقیاس بزرگ غیرعملی می‌سازد~\cite{chen2024ra}.
+علاوه بر این، "وفاداری" (\textenglish{faithfulness}) زنجیره افکار یک نگرانی اساسی است. مشخص نیست که آیا \textenglish{CoT} تولید شده واقعاً فرآیند استدلال درونی مدل را منعکس می‌کند یا صرفاً یک توجیه پس از وقوع (\textenglish{post-hoc rationalization}) است~\cite{turpin2023language}. تحقیقات نشان داده‌اند که مدل‌ها می‌توانند یاد بگیرند که نیت واقعی خود (مانند بهره‌برداری از یک میانبر برای کسب پاداش) را در \textenglish{CoT} پنهان کنند، که این امر نظارت بر ایمنی را بسیار دشوار می‌سازد~\cite{turpin2023language}.
+
+\begin{table}[htbp]
+    \caption{مقایسه تکنیک‌های پیشرفته استدلال در مدل‌های زبان بزرگ}
+    \label{tab:reasoning_comparison}
+    \begin{center}
+    \begin{tabularx}{\textwidth}{r >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X}
+        \toprule
+        \textbf{تکنیک} & \textbf{ساختار استدلال} & \textbf{بهترین کاربرد} & \textbf{مزیت کلیدی} & \textbf{محدودیت اصلی} \\
+        \midrule
+        \textenglish{CoT} & خطی، گام‌به‌گام & مسائل با راه‌حل ترتیبی و شفاف (مانند مسائل ریاضی ساده) & سادگی، تفسیرپذیری فرآیند، بهبود پایه عملکرد & خطی بودن، عدم قابلیت بازگشت، پدیده بیش-فکری \\
+        \addlinespace
+        \textenglish{ToT} & درختی، کاوش چندمسیره & مسائل پیچیده با چندین راه‌حل ممکن (مانند برنامه‌ریزی استراتژیک) & کاوش جامع، خود-ارزیابی، قابلیت بازگشت & هزینه محاسباتی بالا، پیچیدگی پیاده‌سازی \\
+        \addlinespace
+        \textenglish{GoT} & گرافی، شبکه‌ای & مسائل بسیار پیچیده که نیازمند ترکیب و پالایش ایده‌ها هستند & انعطاف‌پذیری بالا، ترکیب و پالایش افکار، حلقه‌های بازخورد~\cite{besta2024graph} & پیچیدگی مدیریت گراف، هنوز در مراحل اولیه تحقیق است \\
+        \addlinespace
+        \textenglish{Self-Discover} & پویا، ترکیبی از ماژول‌ها & وظایف جدید و متنوع که ساختار استدلال بهینه آن‌ها مشخص نیست & انطباق‌پذیری با وظیفه، کارایی محاسباتی بالا، عملکرد برتر~\cite{zhou2024selfdiscover} & وابستگی به کیفیت مجموعه اولیه ماژول‌های استدلال \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+\end{table}
+
+\subsubsection{نقش بازیابی اطلاعات در استدلال (\textenglish{Retrieval-Augmented Generation - RAG})}
+یکی از مهم‌ترین پیشرفت‌ها برای اتصال استدلال مدل‌های زبان بزرگ به دانش واقعی و به‌روز، معماری \textenglish{RAG} است. این تکنیک، که به طور فزاینده‌ای در سیستم‌های \textenglish{LLMOps} نیز به کار گرفته می‌شود، به جای تکیه صرف بر دانش پارامتریک (دانش ذخیره شده در وزن‌های مدل)، فرآیند تولید پاسخ را با یک مرحله بازیابی اطلاعات از یک پایگاه دانش خارجی (مانند مجموعه‌ای از اسناد، مقالات یا یک پایگاه داده برداری) تکمیل می‌کند.
+فرآیند \textenglish{RAG} معمولاً دو مرحله‌ای است:
+\begin{enumerate}
+    \item \textbf{بازیاب (\textenglish{Retriever}):} با دریافت یک پرسش یا دستور، این جزء مسئول جستجو در پایگاه دانش خارجی و یافتن مرتبط‌ترین اسناد یا قطعات متن است.
+    \item \textbf{مولد (\textenglish{Generator}):} مدل زبان بزرگ (مولد) سپس پرسش اصلی را به همراه اطلاعات بازیابی‌شده به عنوان زمینه (\textenglish{context}) دریافت کرده و بر اساس این اطلاعات غنی‌شده، پاسخ نهایی را تولید می‌کند.
+\end{enumerate}
+\textenglish{RAG} به طور مستقیم به چالش "توهم استدلالی" (بخش ۲.۳) پاسخ می‌دهد، زیرا استدلال مدل را به حقایق قابل تأیید "لنگر" می‌اندازد. این رویکرد نه تنها دقت واقعی پاسخ‌ها را افزایش می‌دهد، بلکه امکان به‌روزرسانی دانش سیستم را بدون نیاز به آموزش مجدد پرهزینه مدل فراهم می‌سازد و شفافیت را با قابلیت استناد به منابع افزایش می‌دهد.
+
+
+\subsection{هوش مصنوعی عصب-نمادین (\textenglish{Neuro-Symbolic AI - NeSy}): پلی میان ادراک و منطق}
+در حالی که \textenglish{LLM}ها در پردازش داده‌های غیرساختاریافته و بازشناسی الگوهای پیچیده تبحر دارند، سیستم‌های هوش مصنوعی نمادین (\textenglish{Symbolic AI}) به طور سنتی در استدلال منطقی، شفافیت و استفاده از دانش صریح قدرتمند بوده‌اند~\cite{garcez2022neural}. هوش مصنوعی عصب-نمادین (\textenglish{NeSy}) به دنبال ایجاد یک معماری ترکیبی است که بهترین‌های این دو جهان را با هم ادغام کند~\cite{garcez2022neural}.
+
+\subsubsection{مبانی و مزایا}
+\textenglish{NeSy} یک چارچوب ترکیبی است که قابلیت‌های یادگیری مبتنی بر داده در شبکه‌های عصبی را با استدلال ساختاریافته و قابل تفسیر سیستم‌های نمادین ترکیب می‌کند~\cite{garcez2022neural}. در این معماری، یک جزء عصبی (مانند یک شبکه عصبی عمیق) وظیفه ادراک و پردازش داده‌های خام (مانند تصاویر یا متن) را بر عهده دارد و خروجی آن به صورت نمادها یا توکن‌های گسسته به یک جزء نمادین (مانند یک موتور منطقی یا پایگاه دانش) تحویل داده می‌شود. این جزء نمادین سپس با استفاده از قوانین منطقی، بر روی این نمادها استدلال می‌کند~\cite{garcez2022neural}. این هم‌افزایی مزایای کلیدی زیر را به همراه دارد:
+\begin{itemize}
+    \item \textbf{تفسیرپذیری (\textenglish{Interpretability}):} فرآیند استدلال در جزء نمادین شفاف و قابل ردیابی است و "جعبه سیاه" شبکه‌های عصبی را قابل فهم‌تر می‌کند~\cite{garcez2022neural}.
+    \item \textbf{کارایی داده (\textenglish{Data Efficiency}):} با تزریق دانش صریح از طریق قوانین نمادین، نیاز به حجم عظیمی از داده‌های آموزشی کاهش می‌یابد و مدل‌ها می‌توانند با داده‌های کمتر به تعمیم‌پذیری بهتری دست یابند~\cite{hamilton2024neurosymbolic}.
+    \item \textbf{استحکام (\textenglish{Robustness}):} قوانین نمادین می‌توانند به عنوان یک محدودیت یا یک مکانیزم راستی‌آزمایی عمل کرده و از تولید خروجی‌های بی‌معنی یا متناقض (\textenglish{hallucinations}) توسط جزء عصبی جلوگیری کنند~\cite{garcez2022neural}.
+    \item \textbf{تعمیم‌پذیری بهتر (\textenglish{Better Generalization}):} سیستم‌های \textenglish{NeSy} با یادگیری مفاهیم انتزاعی و روابط منطقی، بهتر می‌توانند به سناریوهای جدید و نادیده تعمیم یابند~\cite{hamilton2024neurosymbolic}.
+\end{itemize}
+
+\subsubsection{چالش‌های مقیاس‌پذیری و پارادایم نوین "دستور-نمادین" (\textenglish{Prompt-Symbolic - PrSy})}
+با وجود مزایای نظری، آموزش مدل‌های \textenglish{NeSy} یکپارچه از ابتدا با چالش‌های عملی قابل توجهی، به ویژه در زمینه مقیاس‌پذیری، روبرو بوده است~\cite{delia2024prompt}. آموزش همزمان اجزای عصبی و نمادین پیچیده و از نظر محاسباتی پرهزینه است~\cite{garcez2022neural}. ظهور مدل‌های پایه عظیم، یک راه حل عمل‌گرایانه برای این مشکل ارائه می‌دهد: پارادایم "دستور-نمادین" (\textenglish{PrSy}). این رویکرد به جای آموزش یک مدل \textenglish{NeSy} سفارشی، از یک مدل پایه از پیش آموزش‌دیده به عنوان یک "موتور ادراک" آماده استفاده می‌کند. در این معماری، مدل پایه از طریق دستوردهی (\textenglish{prompting}) وظیفه استخراج نمادها از داده‌های خام را بر عهده می‌گیرد و این نمادها سپس به یک برنامه یا موتور استدلال نمادین خارجی داده می‌شوند~\cite{delia2024prompt}. این رویکرد ماژولار، بسیاری از "دام‌های" \textenglish{NeSy} سنتی را برطرف می‌کند~\cite{delia2024prompt}:
+\begin{itemize}
+    \item \textbf{دام محاسباتی (\textenglish{Compute Pitfall}):} نیاز به آموزش پرهزینه جزء عصبی از بین می‌رود.
+    \item \textbf{دام داده (\textenglish{Data Pitfall}):} از آنجایی که مدل پایه بر روی داده‌های عظیم اینترنتی آموزش دیده است، کمتر در معرض بیش‌برازش (\textenglish{overfitting}) به مجموعه داده‌های کوچک و خاص قرار می‌گیرد.
+    \item \textbf{دام برنامه (\textenglish{Program Pitfall}):} جداسازی ادراک از استدلال، اشکال‌زدایی و اطمینان از صحت هر دو جزء را آسان‌تر می‌کند~\cite{delia2024prompt}.
+\end{itemize}
+این تغییر از معماری‌های یکپارچه به سمت سیستم‌های ترکیبی ماژولار، نشان‌دهنده بلوغ حوزه و حرکت به سمت مهندسی سیستم‌های هوشمند است که در آن بهترین ابزارهای ادراکی و استدلالی به صورت پویا با هم ترکیب می‌شوند.
+
+\subsection{چالش حیاتی: حفظ واقعیت‌گرایی در فرآیندهای فکری}
+یکی از بزرگترین چالش‌ها در استدلال \textenglish{LLM}ها، حتی با استفاده از تکنیک‌های پیشرفته، تضمین صحت واقعی (\textenglish{factual accuracy}) مراحل میانی استدلال است. یک مدل ممکن است از طریق یک زنجیره استدلال که حاوی خطاهای واقعی است، به پاسخ نهایی صحیح برسد، که این امر اعتماد به فرآیند را تضعیف می‌کند~\cite{dhuliawala2023chain}. این پدیده که "توهم استدلالی" (\textenglish{Reasoning Hallucination}) نامیده می‌شود، زمانی رخ می‌دهد که مدل ردپاهای استدلالی منطقی اما از نظر واقعی نادرست تولید می‌کند که می‌تواند به نتایج متقاعدکننده اما معیوب منجر شود~\cite{ji2023survey}.
+برای مقابله با این مشکل، روش‌های متعددی پیشنهاد شده است. چارچوب \textenglish{RELIANCE} از یک طبقه‌بند تخصصی برای بررسی حقایق (\textenglish{fact-checking}) استفاده می‌کند که بر روی داده‌های تقویت‌شده با اطلاعات متناقض آموزش دیده است. این طبقه‌بند، ناسازگاری‌های واقعی ظریف را در زنجیره‌های استدلال شناسایی می‌کند. سپس، با استفاده از یک رویکرد یادگیری تقویتی به نام \textenglish{Group Relative Policy Optimization (GRPO)}، مدل تشویق می‌شود تا مسیرهای استدلالی تولید کند که هم از نظر واقعی صحیح و هم منسجم باشند~\cite{dhuliawala2023chain}. رویکرد دیگر، استفاده از منابع دانش خارجی مانند گراف‌های دانش (\textenglish{Knowledge Graphs - KGs}) است. چارچوب \textenglish{FiDeLiS} پاسخ‌های \textenglish{LLM} را با لنگر انداختن آن‌ها به مراحل استدلال قابل تأیید که از یک \textenglish{KG} استخراج شده‌اند، بهبود می‌بخشد. این روش با استفاده از جستجوی پرتویی (\textenglish{beam search}) و یک تابع امتیازدهی استنتاجی، اطمینان حاصل می‌کند که هر گام از استدلال توسط حقایق موجود در \textenglish{KG} پشتیبانی می‌شود~\cite{gao2024fidelis}. همچنین، چارچوب‌های مبتنی بر استدلال علّی (\textenglish{Causal Reasoning}) با آموزش مدل‌ها برای ساخت صریح گراف‌های علّی و استدلال بر روی آن‌ها، به کاهش توهمات منطقی کمک می‌کنند~\cite{kiciman2023causal}.
+
+\section{مهندسی اعتماد: شفافیت، عملیات و استحکام در سیستم‌های هوش مصنوعی}
+همانطور که سیستم‌های هوش مصنوعی قدرتمندتر و مستقل‌تر می‌شوند، توانایی اعتماد به خروجی‌ها و فرآیندهای آن‌ها از یک ویژگی مطلوب به یک ضرورت مطلق تبدیل می‌شود. مهندسی اعتماد یک حوزه چندوجهی است که هدف آن ایجاد سیستم‌های هوش مصنوعی قابل اطمینان، شفاف، مستحکم و قابل مدیریت در دنیای واقعی است. این بخش به بررسی سه رکن اساسی این حوزه می‌پردازد: هوش مصنوعی قابل توضیح (\textenglish{XAI}) برای شفافیت، عملیات یادگیری ماشین (\textenglish{MLOps/LLMOps}) برای استقرار و مدیریت، و طراحی سیستم‌های مستحکم با تمرکز بر شبکه‌های عصبی گراف (\textenglish{GNNs}).
+
+\subsection{هوش مصنوعی قابل توضیح (\textenglish{XAI}): گشودن جعبه سیاه}
+بسیاری از مدل‌های پیشرفته یادگیری عمیق، به ویژه در حوزه‌هایی با ریسک بالا مانند پزشکی، مالی و حقوقی، به دلیل ماهیت "جعبه سیاه" خود با چالش پذیرش مواجه هستند~\cite{arrieta2020explainable}. \textenglish{XAI} مجموعه‌ای از تکنیک‌هاست که با هدف شفاف‌سازی فرآیندهای تصمیم‌گیری این مدل‌ها توسعه یافته است. کاربردهای \textenglish{XAI} گسترده بوده و از کمک به تشخیص‌های پزشکی و تصویربرداری پزشکی تا مدیریت محیط زیست، امنیت سایبری و بهینه‌سازی صنعتی را در بر می‌گیرد~\cite{arrieta2020explainable}.
+
+\subsubsection{مقایسه فنی \textenglish{LIME} و \textenglish{SHAP}}
+در میان انبوه روش‌های \textenglish{XAI}، دو تکنیک \textenglish{LIME} و \textenglish{SHAP} به دلیل ماهیت مدل-آگنوستیک (\textenglish{model-agnostic}) و تمرکز بر توضیحات محلی (\textenglish{local explanations}) محبوبیت ویژه‌ای کسب کرده‌اند~\cite{arrieta2020explainable}.
+\begin{itemize}
+    \item \textbf{\textenglish{LIME (Local Interpretable Model-agnostic Explanations)}:} این روش با ایجاد اغتشاش (\textenglish{perturbation}) در داده‌های ورودی اطراف یک نمونه خاص و مشاهده پیش‌بینی‌های مدل اصلی برای این نمونه‌های جدید، یک مدل جایگزین ساده و قابل تفسیر (مانند رگرسیون خطی) را به صورت محلی بر روی این داده‌ها آموزش می‌دهد. توضیح ارائه شده توسط \textenglish{LIME} در واقع ضرایب این مدل ساده محلی است که نشان می‌دهد کدام ویژگی‌ها در همسایگی آن نمونه خاص بیشترین تأثیر را بر پیش‌بینی داشته‌اند~\cite{molnar2020interpretable}. نقطه قوت اصلی \textenglish{LIME} سرعت و سادگی آن است. با این حال، این روش با محدودیت‌های جدی نیز روبروست. توضیحات آن می‌توانند ناپایدار باشند، به این معنی که اجرای مجدد الگوریتم ممکن است به توضیحات متفاوتی منجر شود. علاوه بر این، تعریف "همسایگی" یا "محلی بودن" یک پارامتر حساس است که می‌تواند به شدت بر نتایج تأثیر بگذارد~\cite{molnar2020interpretable}.
+    \item \textbf{\textenglish{SHAP (SHapley Additive exPlanations)}:} این روش بر پایه یک بنیاد نظری قوی از نظریه بازی‌های مشارکتی، یعنی مقادیر شاپلی (\textenglish{Shapley values})، بنا شده است. مقدار شاپلی برای یک ویژگی، میانگین سهم حاشیه‌ای آن ویژگی در پیش‌بینی در تمام ترکیبات ممکن از ویژگی‌هاست~\cite{molnar2020interpretable}. \textenglish{SHAP} دارای ویژگی‌های نظری مطلوبی مانند سازگاری (\textenglish{Consistency}) است، که تضمین می‌کند اگر تأثیر یک ویژگی در مدل افزایش یابد، مقدار اهمیت تخصیص داده شده به آن کاهش نخواهد یافت~\cite{molnar2020interpretable}. یکی دیگر از مزایای بزرگ \textenglish{SHAP} این است که توضیحات محلی آن می‌توانند به طور معناداری با هم تجمیع شوند تا یک تصویر کلی از اهمیت ویژگی‌ها در سطح جهانی (\textenglish{global feature importance}) ارائه دهند~\cite{molnar2020interpretable}. با این حال، محاسبه دقیق مقادیر شاپلی از نظر محاسباتی بسیار پرهزینه است و نسخه‌های مدل-آگنوستیک \textenglish{SHAP} مانند \textenglish{KernelSHAP} می‌توانند به طور قابل توجهی کندتر از \textenglish{LIME} باشند~\cite{molnar2020interpretable}.
+\end{itemize}
+
+\begin{table}[htbp]
+    \caption{مقایسه فنی معیارهای کلیدی بین \textenglish{LIME} و \textenglish{SHAP}}
+    \label{tab:lime_shap}
+    \begin{center}
+    \begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X r}
+        \toprule
+        \textbf{SHAP} & \textbf{LIME} & \textbf{معیار} \\
+        \midrule
+        نظریه بازی (مقادیر شاپلی) & تقریب مدل جایگزین محلی & مبنای نظری \\
+        محلی و جهانی (قابل تجمیع) & فقط محلی & نوع تفسیر \\
+        تضمین شده~\cite{molnar2020interpretable} & تضمین نشده & سازگاری (\textenglish{Consistency}) \\
+        بالا (\textenglish{KernelSHAP})، سریع (\textenglish{TreeSHAP})~\cite{molnar2020interpretable} & نسبتاً سریع & هزینه محاسباتی \\
+        کتابخانه غنی با مصورسازی‌های پیشرفته & مفهوم اولیه ساده‌تر & سهولت استفاده \\
+        استقلال ویژگی‌ها (در برخی نسخه‌ها)~\cite{molnar2020interpretable} & وفاداری مدل جایگزین محلی & پیش‌فرض‌ها \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+\end{table}
+
+\subsubsection{چالش‌های بنیادین \textenglish{XAI}: "مشکل عدم توافق" و تأثیر بر اعتماد کاربر}
+با وجود پیشرفت‌های الگوریتمی، حوزه \textenglish{XAI} با یک بحران اعتماد روبروست که ریشه در مسائل بنیادین‌تری دارد. یکی از جدی‌ترین این چالش‌ها، "مشکل عدم توافق" (\textenglish{Disagreement Problem}) است. این پدیده زمانی رخ می‌دهد که روش‌های مختلف \textenglish{XAI} (مانند \textenglish{LIME} و \textenglish{SHAP}) برای یک پیش‌بینی واحد، توضیحات متناقض و ناسازگاری ارائه می‌دهند~\cite{krishna2022disagreement}. این عدم توافق، اعتماد توسعه‌دهندگان و کاربران نهایی را به شدت تضعیف می‌کند، زیرا مشخص نیست کدام توضیح "صحیح" است. در یک نظرسوی از متخصصان، این مشکل به عنوان شدیدترین چالش عملی در \textenglish{XAI} رتبه‌بندی شده است، زیرا اساساً هدف اصلی \textenglish{XAI} یعنی ایجاد اعتماد را زیر سوال می‌برد~\cite{krishna2022disagreement}.
+این مشکل صرفاً یک نقص الگوریتمی نیست، بلکه نشان‌دهنده یک مسئله سیستمی عمیق‌تر است: فقدان استانداردها و چارچوب‌های ارزیابی یکپارچه~\cite{krishna2022disagreement}. جامعه علمی هنوز بر سر معیارهای استاندارد برای یک "توضیح خوب" به توافق نرسیده است~\cite{krishna2022disagreement}. علاوه بر این، بسیاری از تحقیقات \textenglish{XAI} بر معیارهای فنی "وفاداری" (\textenglish{faithfulness}) به مدل تمرکز دارند، در حالی که "سودمندی" (\textenglish{utility}) آن توضیح برای بهبود تصمیم‌گیری انسان را نادیده می‌گیرند~\cite{krishna2022disagreement}. این امر می‌تواند منجر به "دام‌های تبیین‌پذیری" (\textenglish{Explainability Pitfalls}) شود، جایی که یک توضیح، هرچند از نظر فنی دقیق، ممکن است کاربر را به سمت اعتماد بی‌جا یا درک نادرست از قابلیت‌های مدل سوق دهد و در نهایت به تصمیم‌گیری‌های ضعیف‌تر منجر شود~\cite{krishna2022disagreement}.
+
+\subsubsection{پیامدهای اخلاقی \textenglish{XAI}: فراتر از وفاداری فنی}
+علاوه بر چالش‌های فنی، استفاده از \textenglish{XAI} پیامدهای اخلاقی مهمی را نیز به همراه دارد. یکی از نگرانی‌های اصلی، پدیده "شستشوی انصاف" (\textenglish{fairwashing}) است. این پدیده زمانی رخ می‌دهد که توضیحات برای پنهان کردن یا توجیه تصمیمات مغرضانه یا ناعادلانه یک مدل به کار گرفته می‌شوند. یک توضیح ممکن است به ویژگی‌های به ظاهر بی‌طرفی اشاره کند، در حالی که مدل در واقع بر اساس متغیرهای حساس (مانند نژاد یا جنسیت) که با آن ویژگی‌ها همبستگی دارند، تصمیم‌گیری کرده است. این امر می‌تواند به اعتماد کاذب به سیستم‌های ناعادلانه منجر شود و تشخیص و اصلاح سوگیری‌های الگوریتمی را دشوارتر سازد. بنابراین، ارزیابی روش‌های \textenglish{XAI} نباید تنها به دقت فنی محدود شود، بلکه باید توانایی آن‌ها در آشکار ساختن (و نه پنهان کردن) مسائل مربوط به انصاف و عدالت را نیز در بر گیرد.
+
+\subsection{عملیاتی‌سازی هوش مصنوعی: از \textenglish{MLOps} تا \textenglish{LLMOps}}
+توسعه یک مدل یادگیری ماشین با عملکرد بالا تنها نیمی از راه است. چالش واقعی، استقرار، مدیریت، نظارت و به‌روزرسانی این مدل‌ها در یک محیط تولیدی به صورت قابل اعتماد و در مقیاس بزرگ است. اینجاست که رشته مهندسی \textenglish{MLOps} وارد می‌شود.
+
+\subsubsection{مبانی \textenglish{MLOps}}
+\textenglish{MLOps} مجموعه‌ای از شیوه‌ها و ابزارهاست که هدف آن خودکارسازی و مدیریت کل چرخه حیات مدل‌های یادگیری ماشین است~\cite{treveil2020introducing}. این چرخه شامل مراحل مختلفی از جمله نسخه‌بندی داده و ویژگی (\textenglish{Data and Feature Versioning})، ردیابی آزمایشات (\textenglish{Experiment Tracking})، ارکستراسیون خط لوله (\textenglish{Pipeline Orchestration})، استقرار و سرویس‌دهی مدل (\textenglish{Model Deployment and Serving}) و نظارت بر عملکرد و انحراف مدل (\textenglish{Monitoring and Drift Detection}) می‌شود~\cite{treveil2020introducing}. هدف نهایی \textenglish{MLOps}، ایجاد یک پل مستحکم بین تیم‌های علم داده و عملیات (\textenglish{DevOps}) برای ارائه مداوم و قابل اعتماد مدل‌های هوش مصنوعی است.
+
+\subsubsection{ظهور \textenglish{LLMOps} به عنوان یک تخصص مجزا}
+با ظهور \textenglish{LLM}ها، مشخص شد که چارچوب‌های \textenglish{MLOps} سنتی برای مدیریت چالش‌های منحصر به فرد این مدل‌های جدید کافی نیستند. این امر منجر به پیدایش یک رشته تخصصی جدید به نام \textenglish{LLMOps} شد~\cite{zhang2024llmops}. \textenglish{LLMOps} صرفاً یک ابزار جدید نیست، بلکه یک تغییر پارادایم فرهنگی و فنی است. تفاوت‌های کلیدی که \textenglish{LLMOps} را از \textenglish{MLOps} متمایز می‌کند عبارتند از:
+\begin{itemize}
+    \item \textbf{مصنوع اصلی (\textenglish{Core Artifact}):} در \textenglish{MLOps} سنتی، مصنوع اصلی کد و داده‌های ساختاریافته است. در \textenglish{LLMOps}، "دستور" (\textenglish{prompt}) به یک مصنوع مهندسی درجه یک تبدیل می‌شود که نیازمند نسخه‌بندی، آزمایش و مدیریت دقیق است~\cite{zhang2024llmops}.
+    \item \textbf{ارزیابی (\textenglish{Evaluation}):} ارزیابی مدل‌های سنتی معمولاً بر اساس معیارهای قطعی مانند دقت (\textenglish{accuracy}) یا \textenglish{F1-score} انجام می‌شود. ارزیابی \textenglish{LLM}ها به دلیل ماهیت مولد و غیرقطعی آن‌ها بسیار پیچیده‌تر است و نیازمند معیارهای جدید برای سنجش کیفیت معنایی، انسجام، و شناسایی مشکلاتی مانند توهم (\textenglish{hallucination}) و سوگیری (\textenglish{bias}) است~\cite{zhang2024llmops}.
+    \item \textbf{کنترل و هزینه (\textenglish{Control \& Cost}):} کنترل در \textenglish{MLOps} از طریق کد و پیکربندی قطعی انجام می‌شود. در \textenglish{LLMOps}، کنترل عمدتاً از طریق زبان طبیعی و به صورت احتمالی صورت می‌گیرد. همچنین، مدل هزینه از محاسبات آموزشی به سمت هزینه‌های استنتاج مبتنی بر توکن تغییر می‌کند که نیازمند استراتژی‌های بهینه‌سازی جدید است~\cite{zhang2024llmops}.
+\end{itemize}
+
+\subsubsection{چارچوب عملیاتی و چالش‌های کلیدی \textenglish{LLMOps}}
+یک چارچوب عملیاتی جامع برای \textenglish{LLMOps} شامل شش مرحله تکرارشونده است: مهندسی دستور، آماده‌سازی داده (اغلب با استفاده از تکنیک‌هایی مانند \textenglish{Retrieval-Augmented Generation - RAG})، انطباق و تنظیم دقیق مدل (\textenglish{Fine-Tuning})، ارزیابی و نظارت، استقرار و مقیاس‌پذیری، و بهبود مستمر با بازخورد انسانی~\cite{zhang2024llmops}. با این حال، پیاده‌سازی این چارچوب در عمل با چالش‌های قابل توجهی روبروست. تحلیل ۴۵۷ مطالعه موردی از پیاده‌سازی‌های صنعتی، چهار دسته چالش اصلی را شناسایی کرده است~\cite{zhang2024llmopsindustry}:
+\begin{itemize}
+    \item \textbf{پیچیدگی ارزیابی:} فقدان معیارهای استاندارد و دشواری در ارزیابی خودکار کیفیت خروجی‌های مولد~\cite{zhang2024llmops}.
+    \item \textbf{محدودیت‌های اقتصادی:} هزینه‌های بالای \textenglish{API}، زیرساخت \textenglish{GPU} و نگهداری مداوم~\cite{zhang2024llmops}.
+    \item \textbf{مشکلات مدیریت داده:} به ویژه در سیستم‌های \textenglish{RAG}، چالش‌هایی مانند مدیریت پایگاه‌داده‌های برداری، حفظ تازگی داده‌ها و دقت بازیابی وجود دارد~\cite{zhang2024llmops}.
+    \item \textbf{اکوسیستم ابزاری پراکنده:} بازار ابزارهای \textenglish{LLMOps} هنوز نابالغ و بسیار پراکنده است و فقدان قابلیت همکاری (\textenglish{interoperability}) بین ابزارهای مختلف، پیچیدگی را افزایش می‌دهد~\cite{zhang2024llmops}.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{فلوچارت چرخه حیات عملیاتی در \textenglish{LLMOps}}
+    \label{fig:llmops_lifecycle}
+    \begin{tikzpicture}[node distance=2.2cm, auto]
+        \node [startstop] (start) {شروع: تعریف مسئله};
+        \node [process] (prompt) [below of=start] {۱. مهندسی دستور و زنجیره‌سازی};
+        \node [io] (data) [below of=prompt] {۲. آماده‌سازی داده (مانند RAG)};
+        \node [process] (tune) [below of=data] {۳. تنظیم دقیق مدل (اختیاری)};
+        \node [decision] (eval) [below of=tune, yshift=-0.5cm] {۴. ارزیابی و نظارت};
+        \node [startstop] (deploy) [right of=eval, xshift=3cm] {۵. استقرار و مقیاس‌پذیری};
+        \node [process] (feedback) [above of=deploy] {۶. بهبود با بازخورد انسانی};
+        
+        \draw [arrow] (start) -- (prompt);
+        \draw [arrow] (prompt) -- (data);
+        \draw [arrow] (data) -- (tune);
+        \draw [arrow] (tune) -- (eval);
+        \draw [arrow] (eval) -- node[anchor=south] {موفق} (deploy);
+        \draw [arrow] (deploy) -- (feedback);
+        \draw [arrow] (feedback) -- (prompt);
+        \draw [arrow] (eval.west) -| node[anchor=south, pos=0.25] {ناموفق} ++(-2.5,0) |- (prompt);
+    \end{tikzpicture}
+\end{figure}
+
+
+\begin{table}[htbp]
+    \caption{مقایسه جنبه‌های عملیاتی \textenglish{MLOps} سنتی و \textenglish{LLMOps}}
+    \label{tab:mlops_llmops}
+    \begin{center}
+    \begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X r}
+        \toprule
+        \textbf{LLMOps} & \textbf{MLOps سنتی} & \textbf{جنبه عملیاتی} \\
+        \midrule
+        دستور (\textenglish{Prompt})، بردارهای تعبیه‌سازی~\cite{zhang2024llmops} & کد، داده‌های ساختاریافته & مصنوع اصلی \\
+        معیارهای احتمالی، ارزیابی انسانی~\cite{zhang2024llmops} & معیارهای قطعی (مانند دقت) & ارزیابی \\
+        متمرکز بر استنتاج (هزینه توکن)~\cite{zhang2024llmops} & متمرکز بر آموزش & هزینه \\
+        احتمالی (از طریق زبان طبیعی)~\cite{zhang2024llmops} & قطعی (از طریق کد) & کنترل \\
+        مدیریت دستور، ارزیابی کیفیت، هزینه، امنیت~\cite{zhang2024llmopsindustry} & انحراف مدل (\textenglish{Model Drift}) & چالش کلیدی \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+\end{table}
+
+\subsubsection{الگوهای پیاده‌سازی موفق در صنعت}
+با وجود چالش‌ها، مطالعات موردی متعدد الگوهای موفقی را برای پیاده‌سازی \textenglish{LLMOps} در مقیاس سازمانی نشان می‌دهają~\cite{zhang2024llmopsindustry}. استفاده گسترده از معماری \textenglish{RAG} برای زمینه‌مند کردن مدل‌ها با داده‌های اختصاصی و کاهش توهمات، یک الگوی غالب است~\cite{zhang2024llmopsindustry}. همچنین، بسیاری از سازمان‌ها به سمت معماری‌های چند-عاملی (\textenglish{multi-agent}) حرکت کرده‌اند که در آن وظایف پیچیده بین چندین عامل هوشمند تخصصی تقسیم می‌شود. یک استراتژی کلیدی دیگر، تنظیم دقیق (\textenglish{fine-tuning}) مدل‌های منبع-باز کوچکتر برای وظایف خاص است که می‌تواند به عملکردی معادل یا حتی بهتر از مدل‌های بزرگ و پرهزینه با هزینه و تأخیر کمتر منجر شود~\cite{zhang2024llmopsindustry}. ایجاد پلتفرم‌ها و دروازه‌های (\textenglish{gateways}) متمرکز داخلی برای مدیریت دسترسی به \textenglish{LLM}ها، انتخاب مدل و مهندسی دستور، به سازمان‌ها کمک می‌کند تا ثبات، امنیت و مقیاس‌پذیری را در سراسر شرکت تضمین کنند~\cite{zhang2024llmopsindustry}. موفقیت در \textenglish{LLMOps} کمتر به انتخاب یک ابزار خاص و بیشتر به ایجاد یک فرهنگ سازمانی مبتنی بر آزمایش، نظارت مستمر و همکاری نزدیک بین تیم‌های مختلف بستگی دارد.
+
+\subsection{مطالعه موردی: شبکه‌های عصبی گراف قابل اعتماد (\textenglish{Trustworthy GNNs})}
+شبکه‌های عصبی گراف (\textenglish{GNNs}) دسته‌ای قدرتمند از مدل‌های یادگیری عمیق هستند که برای کار با داده‌های ساختاریافته به صورت گراف طراحی شده‌اند~\cite{wu2020comprehensive}. این مدل‌ها در حوزه‌های متنوعی از جمله تحلیل شبکه‌های اجتماعی، سیستم‌های توصیه‌گر، بیوانفورماتیک و امور مالی کاربردهای فراوانی دارند~\cite{wu2020comprehensive}. با این حال، مانند سایر مدل‌های یادگیری عمیق، \textenglish{GNN}ها نیز در معرض مسائل مربوط به اعتمادپذیری قرار دارند.
+یک طبقه‌بندی جامع برای اعتمادپذیری در \textenglish{GNN}ها، آن را به چهار بعد اصلی تقسیم می‌کند~\cite{zhang2022trustworthy}:
+\begin{itemize}
+    \item \textbf{قابلیت اطمینان (\textenglish{Reliability}):} توانایی مدل در مقابله با تهدیدات غیرخصمانه مانند نویز در داده‌ها یا تغییر توزیع داده‌ها.
+    \item \textbf{استحکام (\textenglish{Robustness}):} مقاومت مدل در برابر حملات مخرب و دستکاری‌های عمدی در ساختار یا ویژگی‌های گراف.
+    \item \textbf{حریم خصوصی (\textenglish{Privacy}):} حفاظت از اطلاعات حساس موجود در داده‌های آموزشی در برابر حملات استنتاجی.
+    \item \textbf{استدلال و توضیح‌پذیری (\textenglish{Reasoning \& Explainability}):} توانایی مدل در ارائه استدلال‌های منطقی و شفاف‌سازی پیش‌بینی‌های خود.
+\end{itemize}
+جالب اینجاست که \textenglish{LLM}ها می‌توانند نقش مهمی در افزایش اعتمادپذیری \textenglish{GNN}ها ایفا کنند~\cite{he2023survey}. به عنوان مثال، \textenglish{LLM}ها می‌توانند با درک معنایی گره‌ها و یال‌ها، به شناسایی و حذف نویز ساختاری در گراف کمک کنند (افزایش قابلیت اطمینان)~\cite{zhang2022trustworthy}. آن‌ها همچنین می‌توانند با استنتاج روابط منطقی، یال‌های مخرب را شناسایی کرده یا یال‌های مهم حذف‌شده را بازیابی کنند (افزایش استحکام)~\cite{zhang2022trustworthy}. در زمینه استدلال، \textenglish{LLM}ها می‌توانند برای ساخت گراف‌های استدلال شخصی‌سازی‌شده در سیستم‌های توصیه‌گر به کار روند و شفافیت و منطق پیشنهادات را بهبود بخشند~\cite{zhang2022trustworthy}. این هم‌افزایی بین \textenglish{LLM}ها و \textenglish{GNN}ها یک حوزه تحقیقاتی فعال و امیدوارکننده برای ساخت سیستم‌های هوشمند قابل اعتمادتر است.
+
+\begin{table}[htbp]
+    \caption{انواع تهدیدات استحکام در شبکه‌های عصبی گراف (\textenglish{GNNs})}
+    \label{tab:gnn_threats}
+    \begin{center}
+    \begin{tabularx}{\textwidth}{r >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}X}
+        \toprule
+        \textbf{نوع حمله} & \textbf{هدف} & \textbf{مثال} \\
+        \midrule
+        \textbf{حملات ساختاری} & دستکاری اتصالات (یال‌ها) در گراف & اضافه کردن یال بین دو گره از کلاس‌های مختلف برای سردرگم کردن مدل در طبقه‌بندی گره. حذف یال‌های کلیدی در یک جامعه برای مختل کردن تشخیص آن جامعه. \\
+        \addlinespace
+        \textbf{حملات ویژگی} & دستکاری ویژگی‌های گره‌ها & اضافه کردن نویز به ویژگی‌های یک گره خاص برای تغییر پیش‌بینی آن. در یک شبکه اجتماعی، این می‌تواند معادل تغییر اطلاعات پروفایل یک کاربر باشد. \\
+        \addlinespace
+        \textbf{حملات ترکیبی} & دستکاری همزمان ساختار و ویژگی‌ها & ایجاد گره‌های "جعلی" با ویژگی‌های مخرب و اتصال آن‌ها به گره‌های هدف برای تأثیرگذاری بر پیش‌بینی‌ها. \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+\end{table}
+
+\section{علم عامل-محور: هوش مصنوعی به مثابه شریک اکتشافات علمی}
+پارادایم علم عامل-محور (\textenglish{Agentic Science}) نشان‌دهنده یک جهش مفهومی در نقش هوش مصنوعی در فرآیند علمی است. در این دیدگاه، \textenglish{AI} از یک ابزار محاسباتی منفعل که توسط محققان انسانی هدایت می‌شود، به یک شریک فعال و مستقل در فرآیند اکتشاف تبدیل می‌شود~\cite{msr2024agentic}. این عامل‌های علمی، با بهره‌گیری از پیشرفت‌های صورت گرفته در حوزه‌های استدلال و اعتماد، قادرند کل چرخه تحقیق علمی را به صورت خودکار به انجام رسانند.
+
+\subsection{تعریف پارادایم علم عامل-محور (\textenglish{Agentic Science})}
+علم عامل-محور به عنوان مرحله‌ای پیشرفته در تکامل "هوش مصنوعی برای علم" (\textenglish{AI for Science}) تعریف می‌شود که در آن سیستم‌های هوش مصنوعی به عاملیت علمی کامل دست می‌یابند~\cite{ilc2024ai}. این عامل‌ها، که توسط مدل‌های زبان بزرگ، سیستم‌های چندوجهی و پلتفرم‌های تحقیقاتی یکپارچه قدرت گرفته‌اند، قادر به انجام وظایفی هستند که زمانی منحصراً در حیطه توانایی‌های انسان پنداشته می‌شد: فرضیه‌پردازی، طراحی آزمایش، اجرای آن، تحلیل داده‌ها و اصلاح مکرر نظریه‌ها با حداقل وابستگی به راهنمایی انسان~\cite{ilc2024ai}. موفقیت این پارادایم به طور مستقیم به بلوغ معماری‌های استدلال (بخش ۲) و چارچوب‌های اعتماد (بخش ۳) وابسته است. یک عامل علمی باید بتواند به طور منطقی فرضیه بسازد، آزمایش‌های خود را به طور قابل اعتماد اجرا کند و نتایج خود را به شیوه‌ای شفاف و قابل تکرار ارائه دهد. بنابراین، علم عامل-محور را می‌توان نقطه هم‌گرایی نهایی استدلال و اعتماد در هوش مصنوعی دانست.
+
+\subsection{آزمایشگاه‌های خودران (\textenglish{Self-Driving Labs - SDLs})}
+آزمایشگاه‌های خودران یا \textenglish{SDL}s، تجلی فیزیکی پارادایم علم عامل-محور هستند. این سیستم‌ها هوش مصنوعی را با اتوماسیون پیشرفته آزمایشگاهی (رباتیک، سیستم‌های جابجایی مایعات، سنسورها) ترکیب می‌کنند تا تقریباً کل فرآیند علمی را خودکار کنند~\cite{aspuru2021matter}.
+
+\subsubsection{معماری و سطوح استقلال}
+معماری یک \textenglish{SDL} معمولاً شامل یک "مغز" هوش مصنوعی است که وظایف فکری مانند فرضیه‌پردازی و طراحی آزمایش را بر عهده دارد و یک "بدن" رباتیک که آزمایش‌ها را به صورت فیزیکی اجرا می‌کند. استقلال این سیستم‌ها را می‌توان در سطوح مختلفی طبقه‌بندی کرد که از طبقه‌بندی خودروهای خودران الهام گرفته شده است~\cite{aspuru2021matter}:
+\begin{itemize}
+    \item \textbf{سطح ۱ (عملیات کمکی):} اتوماسیون وظایف ساده و منفرد.
+    \item \textbf{سطح ۲ (استقلال جزئی):} اتوماسیون حداقل یک جنبه فکری، مانند تولید پروتکل.
+    \item \textbf{سطح ۳ (استقلال مشروط):} توانایی انجام چندین چرخه علمی به صورت خودکار با نیاز به مداخله انسان در شرایط غیرعادی. این سطح حداقلِ لازم برای یک \textenglish{SDL} محسوب می‌شود.
+    \item \textbf{سطح ۴ (استقلال بالا):} سیستم به عنوان یک آزمایشگر فرضیه عمل می‌کند و می‌تواند فرضیه‌های خود را بر اساس نتایج به‌روزرسانی کند.
+    \item \textbf{سطح ۵ (استقلال کامل):} یک "محقق هوش مصنوعی" که تنها اهداف سطح بالا را از انسان دریافت می‌کند و بقیه کار را به طور کاملاً مستقل انجام می‌دهد. این سطح هنوز به دست نیامده است.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{چرخه بسته اکتشافات علمی در یک آزمایشگاه خودران (\textenglish{SDL})}
+    \label{fig:sdl_loop}
+    \begin{tikzpicture}[node distance=2.5cm, auto, circular/.style={circle, draw=black, fill=cyan!10, minimum size=2cm, text width=2cm, text centered}]
+        \node [circular] (hypothesis) {۱. فرضیه‌پردازی (AI Brain)};
+        \node [circular] (design) [above right=1.5cm and 2cm of hypothesis] {۲. طراحی آزمایش (AI Brain)};
+        \node [circular] (execute) [below right=1.5cm and 2cm of design] {۳. اجرای آزمایش (Robotics)};
+        \node [circular] (analyze) [below left=1.5cm and 2cm of execute] {۴. تحلیل نتایج (AI Brain)};
+        
+        \draw [arrow, thick, bend left=20] (hypothesis) to node {} (design);
+        \draw [arrow, thick, bend left=20] (design) to node {} (execute);
+        \draw [arrow, thick, bend left=20] (execute) to node {} (analyze);
+        \draw [arrow, thick, bend left=20] (analyze) to node[midway, fill=white] {به‌روزرسانی دانش} (hypothesis);
+    \end{tikzpicture}
+\end{figure}
+
+\subsubsection{پیشرفت‌های اخیر}
+نمونه‌های واقعی از \textenglish{SDL}s در حال حاضر نتایج چشمگیری را به نمایش گذاشته‌اند. به عنوان مثال، محققان با استفاده از آزمایش‌های جریان پویا (\textenglish{dynamic flow experiments}) که در آن مخلوط‌های شیمیایی به طور مداوم تغییر کرده و در زمان واقعی نظارت می‌شوند، توانسته‌اند یک \textenglish{SDL} بسازند که حداقل ۱۰ برابر سریع‌تر از تکنیک‌های قبلی داده جمع‌آوری می‌کند~\cite{graham2024accelerated}. این سیستم توانست بهترین کاندیداهای مواد را در اولین تلاش پس از آموزش شناسایی کند، که این امر به طور چشمگیری سرعت کشف مواد را افزایش داده و هزینه‌ها و ضایعات زیست‌محیطی را کاهش می‌دهد~\cite{graham2024accelerated}.
+
+\subsection{کاربردهای تحول‌آفرین در علوم}
+علم عامل-محور در حال دگرگون کردن رشته‌های مختلف علمی است~\cite{msr2024agentic}.
+
+\subsubsection{مطالعه موردی عمیق: کشف دارو مبتنی بر هوش مصنوعی}
+کشف و توسعه دارو یک فرآیند طولانی، پرهزینه و پرریسک است. هوش مصنوعی پتانسیل ایجاد تحول در هر مرحله از این فرآیند را دارد~\cite{fleming2023artificial}.
+\begin{itemize}
+    \item \textbf{شناسایی هدف (\textenglish{Target Identification}):} ابزارهای هوش مصنوعی، با استفاده از پردازش زبان طبیعی (\textenglish{NLP}) برای تحلیل حجم عظیمی از مقالات علمی و تحلیل داده‌های "\textenglish{Omics}" (مانند ژنومیکس و پروتئومیکس)، می‌توانند اهداف دارویی جدید را با سرعت و دقت بیشتری شناسایی کنند~\cite{fleming2023artificial}.
+    \item \textbf{کشف و بهینه‌سازی سرنخ (\textenglish{Lead Discovery and Optimization}):} مدل‌های مولد (\textenglish{Generative Models}) مانند \textenglish{VAE}s، \textenglish{GAN}s، و مدل‌های انتشاری (\textenglish{Diffusion Models}) می‌توانند مولکول‌های کاملاً جدید (\textenglish{de novo}) با خواص مطلوب طراحی کنند و فضای شیمیایی ناشناخته را کاوش نمایند. این مدل‌ها می‌توانند ساختارهای پروتئینی و مولکولی را به صورت سه‌بعدی مدل‌سازی کرده و برهمکنش آن‌ها را با دقت بالا پیش‌بینی کنند.
+    \item \textbf{پیش‌بینی \textenglish{ADMET} و سمیت:} مدل‌های هوش مصنوعی می‌توانند خواص فارماکوکینتیک یک دارو (جذب، توزیع، متابولیسم، دفع و سمیت - \textenglish{ADMET}) را در مراحل اولیه پیش‌بینی کنند، که این امر به کاهش آزمایش‌های حیوانی و کاهش نرخ شکست داروها در مراحل بالینی کمک می‌کند~\cite{fleming2023artificial}.
+    \item \textbf{طراحی کارآزمایی بالینی و پزشکی شخصی‌سازی‌شده:} عامل‌های هوشمند می‌توانند با تحلیل داده‌های بیماران، به بهینه‌سازی طراحی کارآزمایی‌های بالینی کمک کرده و گروه‌هایی از بیماران را که به احتمال زیاد به یک داروی خاص پاسخ می‌دهند، شناسایی کنند. این امر مسیر را به سوی پزشکی دقیق و شخصی‌سازی‌شده هموار می‌کند.
+\end{itemize}
+
+\subsubsection{کاربردها در علوم مواد، شیمی و زیست‌شناسی}
+فراتر از کشف دارو، عامل‌های هوشمند در حال کسب موفقیت در سایر حوزه‌ها نیز هستند. عامل \textenglish{ChemCrow} به طور مستقل قادر به برنامه‌ریزی و اجرای سنتز مواد شیمیایی مختلف، از جمله یک دافع حشرات و کاتالیزورهای آلی بوده است. عامل \textenglish{SciAgents} با تحلیل مقالات علمی در حوزه‌های مختلف، توانسته است روابط بین‌رشته‌ای پنهان را در مواد با الهام از زیست‌شناسی کشف کند~\cite{msr2024sciagents}. در فیزیک و مکانیک محاسباتی نیز عامل‌هایی برای خودکارسازی گردش کارهای شبیه‌سازی دینامیک سیالات محاسباتی (\textenglish{CFD}) و حل مسائل مکانیک توسعه یافته‌اند~\cite{msr2024agentic}.
+
+\subsection{پیامدهای سیاستی، اخلاقی و حقوقی}
+سرعت پیشرفت فناوری در علم عامل-محور، چارچوب‌های قانونی، اخلاقی و اجتماعی موجود را به چالش می‌کشد.
+\begin{itemize}
+    \item \textbf{مالکیت معنوی (\textenglish{Intellectual Property}):} یکی از بزرگترین چالش‌ها، مسئله "مخترع" بودن هوش مصنوعی است. قوانین ثبت اختراع در سراسر جهان، از جمله در ایالات متحده و اروپا، "شخص حقیقی" را به عنوان مخترع به رسمیت می‌شناسند. این در حالی است که \textenglish{SDL}های سطح ۳ و بالاتر می‌توانند به طور مستقل به اختراعاتی دست یابند که سهم انسان در آن‌ها تنها تعیین اهداف کلی بوده است~\cite{aspuru2021matter}. پرونده‌های ثبت اختراع که در آن‌ها یک هوش مصنوعی (مانند \textenglish{DABUS}) به عنوان مخترع معرفی شده، در اکثر حوزه‌های قضایی رد شده‌اند~\cite{aspuru2021matter}. این خلاء قانونی می‌تواند انگیزه سرمایه‌گذاری در این فناوری‌های گران‌قیمت را کاهش دهد، زیرا شرکت‌ها نمی‌توانند از اختراعات تولید شده توسط آن‌ها محافظت کنند. این مسئله فراتر از یک چالش فنی است و به سوالات بنیادین در مورد شخصیت حقوقی و مسئولیت هوش مصنوعی می‌پردازد.
+    \item \textbf{ایمنی و امنیت (\textenglish{Safety and Security}):} \textenglish{SDL}ها فناوری‌های دوگانه‌کاربرد هستند که هم خطرات ایمنی (غیرعمدی) و هم خطرات امنیتی (عمدی) را به همراه دارند~\cite{aspuru2021matter}. این خطرات شامل تولید تصادفی مواد شیمیایی یا بیولوژیکی خطرناک، یا استفاده مخرب از این سیستم‌ها برای اهداف تروریستی می‌شود. با توجه به اینکه این سیستم‌ها می‌توانند از طریق "آزمایشگاه‌های ابری" (\textenglish{Cloud Labs}) از راه دور کنترل شوند، نظارت و مداخله انسانی دشوارتر می‌شود. برای مقابله با این خطرات، وجود نظارت انسانی مسئول، دستورالعمل‌های ایمنی استاندارد، سیستم‌های هشداردهنده و یک "کلید قطع اضطراری" (\textenglish{Kill Switch}) برای متوقف کردن فوری آزمایش‌های مشکوک، ضروری است~\cite{aspuru2021matter}.
+    \item \textbf{شکاف دسترسی و عدالت علمی (\textenglish{Access Gap and Scientific Equity}):} توسعه و بهره‌برداری از \textenglish{SDL}ها نیازمند سرمایه‌گذاری هنگفت است. این امر می‌تواند منجر به تمرکز قدرت علمی در دست چند شرکت بزرگ یا کشورهای ثروتمند شود و شکاف علمی بین شمال و جنوب جهانی را تشدید کند. ایجاد مدل‌های دسترسی باز، آزمایشگاه‌های ابری عمومی و همکاری‌های بین‌المللی برای اطمینان از توزیع عادلانه منافع این فناوری ضروری است.
+\end{itemize}
+
+\section{نتیجه‌گیری و جهت‌گیری‌های آینده}
+این مقاله مروری، چشم‌انداز پویای هوش مصنوعی را از طریق سه لنز استدلال پیشرفته، مهندسی اعتماد و علم عامل-محور مورد بررسی قرار داد. تحلیل انجام شده نشان می‌دهد که این سه حوزه، نه به صورت مجزا، بلکه به عنوان اجزای یک اکوسیستم یکپارچه در حال تکامل هستند که آینده هوش مصنوعی را شکل می‌دهند.
+
+\subsection{سنتز یافته‌ها: به سوی یک اکوسیستم هوش مصنوعی یکپارچه}
+یافته‌های این گزارش را می‌توان در قالب یک استعاره منسجم خلاصه کرد: اگر هوش مصنوعی را به یک وسیله نقлиه پیشرفته تشبیه کنیم، معماری‌های نوین استدلال (بخش ۲) نقش "موتور" آن را ایفا می‌کنند. تکنیک‌هایی مانند درخت افکار و چارچوب خود-اکتشافی، و به ویژه معماری‌های عصب-نمادین، قدرت شناختی لازم برای حرکت از وظایف ساده به سمت حل مسائل پیچیده را فراهم می‌کنند.
+مهندسی اعتماد (بخش ۳) به مثابه "شاسی، سیستم‌های ایمنی و داشبورد" این وسیله نقلیه است. هوش مصنوعی قابل توضیح (\textenglish{XAI}) شفافیت لازم برای درک عملکرد موتور را فراهم می‌کند، عملیات یادگیری ماشین (\textenglish{LLMOps}) زیرساخت‌های لازم برای حرکت پایدار و قابل اعتماد در جاده‌های دنیای واقعی را مهیا می‌سازد، و اصول استحکام و قابلیت اطمینان، پایداری آن را در شرایط نامطلوب تضمین می‌کند. یک موتور قدرتمند بدون یک شاسی مستحکم و سیستم‌های ایمنی قابل اعتماد، نه تنها بی‌فایده، بلکه خطرناک است.
+در نهایت، علم عامل-محور (بخش ۴) "مقصد نهایی" این سفر است. این پارادایم، نهایت پتانسیل هوش مصنوعی را به نمایش می‌گذارد: نه تنها به عنوان یک وسیله حمل و نقل، بلکه به عنوان یک کاوشگر مستقل که می‌تواند مرزهای دانش بشر را به تنهایی گسترش دهد. این مقصد، بدون یک موتور قدرتمند (استدلال) و یک ساختار قابل اعتماد (اعتماد)، دست‌نیافتنی است.
+
+\subsection{چالش‌های باز و سوالات تحقیقاتی کلیدی}
+با وجود پیشرفت‌های شگرف، مسیر پیش رو با چالش‌های بنیادین و سوالات تحقیقاتی باز همراه است:
+\begin{itemize}
+    \item \textbf{در حوزه استدلال:}
+    \begin{itemize}
+        \item \textbf{واقعیت‌گرایی در مقیاس:} چگونه می‌توان صحت واقعی (\textenglish{factuality}) را در زنجیره‌های استدلال بسیار طولانی و پیچیده به طور قابل اعتماد تضمین کرد؟ آیا می‌توان مکانیزم‌های راستی‌آزمایی درونی را مستقیماً در معماری مدل‌ها تعبیه کرد؟
+        \item \textbf{هم‌جوشی عصب-نمادین:} بهترین معماری برای ادغام یادگیری عمیق و استدلال نمادین در مقیاس مدل‌های پایه چیست؟ چگونه می‌توان از پارادایم "دستور-نمادین" (\textenglish{PrSy}) برای ساخت سیستم‌های ماژولار و قابل ترکیب استفاده کرد؟
+    \end{itemize}
+    \item \textbf{در حوزه اعتماد:}
+    \begin{itemize}
+        \item \textbf{استانداردسازی \textenglish{XAI}:} چگونه می‌توان به یک چارچوب ارزیابی استاندارد و مورد توافق جهانی برای روش‌های \textenglish{XAI} دست یافت تا "مشکل عدم توافق" حل شود و توضیحات، هم وفادار به مدل و هم برای انسان سودمند باشند؟
+        \item \textbf{یکپارچه‌سازی \textenglish{LLMOps}:} چگونه می‌توان اکوسیستم پراکنده و نابالغ ابزارهای \textenglish{LLMOps} را به سمت پلتفرم‌های یکپارچه و با قابلیت همکاری بالا سوق داد تا پیچیدگی عملیاتی کاهش یابد؟
+    \end{itemize}
+    \item \textbf{در حوزه علم عامل-محور:}
+    \begin{itemize}
+        \item \textbf{چارچوب‌های قانونی و اخلاقی:} چگونه باید قوانین مالکیت معنوی را برای به رسمیت شناختن اختراعات تولید شده توسط هوش مصنوعی تطبیق داد؟ چه کسی مسئول پیامدهای ناخواسته یا مخرب یک آزمایشگاه خودران است؟
+        \item \textbf{ایمنی و کنترل:} چگونه می‌توان ایمنی سیستم‌های عامل-محور قدرتمند را تضمین کرد، در حالی که استقلال لازم برای اکتشافات خلاقانه را از آن‌ها سلب نکنیم؟
+    \end{itemize}
+\end{itemize}
+
+\subsection{پیامدهای عملی برای صنعت و جامعه}
+هم‌گرایی استدلال، اعتماد و عاملیت هوش مصنوعی پیامدهای عمیقی برای کسب‌وکارها و جامعه خواهد داشت. در صنعت، این تحول به معنای ظهور نسل جدیدی از سیستم‌های پشتیبان تصمیم‌گیری است که نه تنها داده‌ها را تحلیل می‌کنند، بلکه استراتژی‌های بهینه را پیشنهاد داده و حتی اجرا می‌کنند. این امر می‌تواند منجر به بهینه‌سازی زنجیره تأمین، مدیریت مالی خودکار و توسعه محصولات شخصی‌سازی‌شده در مقیاس بی‌سابقه شود. برای جامعه، این فناوری‌ها پتانسیل حل چالش‌های بزرگ مانند تغییرات اقلیمی (از طریق کشف مواد جدید برای جذب کربن)، مبارزه با بیماری‌ها (از طریق کشف سریع دارو) و آموزش شخصی‌سازی‌شده را دارند. با این حال، تحقق این پتانسیل نیازمند مدیریت فعالانه ریسک‌های مرتبط با جابجایی شغلی، سوگیری‌های الگوریتمی و امنیت داده‌ها است.
+
+\subsection{چشم‌انداز آینده}
+آینده هوش مصنوعی در هم‌گرایی این سه حوزه نهفته است. ما به سمت جهانی حرکت می‌کنیم که در آن عامل‌های هوشمند، مجهز به قابلیت‌های استدلال پیشرفته و مبتنی بر چارچوب‌های اعتماد مهندسی‌شده، به عنوان همکاران انسان در علم، صنعت و زندگی روزمره عمل خواهند کرد. تحقق این چشم‌انداز نیازمند یک تلاش هماهنگ و میان‌رشته‌ای است. متخصصان هوش مصنوعی باید با دانشمندان علوم طبیعی برای ساخت عامل‌های علمی بهتر، با مهندسان برای ساخت پلتفرم‌های \textenglish{LLMOps} کارآمدتر، و با حقوقدانان، فیلسوفان و سیاست‌گذاران برای ایجاد چارچوب‌های حاکمیتی مسئولانه همکاری کنند. چالش‌های پیش رو عظیم هستند، اما پاداش بالقوه آن‌ها—سرعت بخشیدن به اکتشافات علمی، حل برخی از بزرگترین مشکلات بشریت و ورود به عصر جدیدی از همکاری انسان و ماشین—بسیار بزرگتر است.
+
+\newpage
+\bibliographystyle{plain-fa}
+\bibliography{references}
+
+\end{document}
